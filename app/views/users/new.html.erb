@@ -1,0 +1,33 @@
+<h1>Реєстрація</h1>
+
+<%= form_with(model: @user, local: true) do |f| %>
+  <% if @user.errors.any? %>
+    <div style="color: red;">
+      <h2>Помилки:</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Ім'я" %><br>
+    <%= f.text_field :name, placeholder: "Як вас звати?" %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email, placeholder: "email@example.com" %>
+  </div>
+
+  <div>
+    <%= f.label :password, "Пароль" %><br>
+    <%= f.password_field :password %>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <%= f.submit "Створити акаунт" %>
+  </div>
+<% end %>

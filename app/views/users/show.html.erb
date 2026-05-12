@@ -1,0 +1,57 @@
+<%# app/views/users/show.html.erb %>
+<div style="max-width: 600px; margin: 0 auto; font-family: sans-serif;">
+
+  <div style="border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 20px;">
+    <h1><%= @user.name %></h1>
+    <p style="color: #666;">@<%= @user.email.split('@').first %></p>
+
+    <div style="display: flex; gap: 20px; margin: 15px 0;">
+      <span><strong><%= @user.following.count %></strong> Підписок</span>
+      <span><strong><%= @user.followers.count %></strong> Підписників</span>
+    </div>
+
+    <% if logged_in? && current_user != @user %>
+      <div style="display: flex; gap: 10px;">
+        <% if current_user.following?(@user) %>
+          <%= button_to "Відписатися", relationship_path(current_user.active_relationships.find_by(followed_id: @user.id)),
+                        method: :delete,
+                        style: "background: #ff4444; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+        <% else %>
+          <%= button_to "Підписатися", relationships_path(followed_id: @user.id),
+                        method: :post,
+                        style: "background: #1da1f2; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+        <% end %>
+        <% if logged_in? && current_user != @user %>
+        <%= button_to "Написати", chat_path(@user),
+                        method: :get,
+                        class: "chat-button",
+                        style: "background: #1da1f2; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <h3>Твіти (<%= @user.tweets.count %>)</h3>
+
+  <% if @tweets.any? %>
+    <% @tweets.each do |tweet| %>
+      <div style="border: 1px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 10px;">
+        <div style="display: flex; justify-content: space-between;">
+          <strong><%= @user.name %></strong>
+          <small style="color: #888;"><%= tweet.created_at.strftime("%d %b %Y") %></small>
+        </div>
+
+        <%= link_to tweet_path(tweet), style: "text-decoration: none; color: black; display: block;" do %>
+            <p style="margin: 10px 0;"><%= tweet.content %></p>
+        <% end %>
+
+        <% if tweet.parent_id.present? %>
+          <small style="color: #1da1f2;">Відповідь на твіт #<%= tweet.parent_id %></small>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <p style="color: #999;">Цей користувач ще нічого не запостив.</p>
+  <% end %>
+
+</div>

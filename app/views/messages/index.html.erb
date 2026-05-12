@@ -1,0 +1,16 @@
+<h1>Ваші діалоги</h1>
+
+<% if @chats.any? %>
+  <div style="background: white; border-radius: 15px; border: 1px solid #eee;">
+    <% @chats.each do |user| %>
+      <%= link_to chat_path(user), style: "text-decoration: none; color: black;" do %>
+        <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; align-items: center;">
+          <div style="background: #e1e8ed; width: 40px; height: 40px; border-radius: 50%; margin-right: 15px;"></div>
+          <strong><%= user.name %></strong>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <p>У вас ще немає приватних повідомлень.</p>
+<% end %>

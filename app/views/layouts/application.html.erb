@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Ruby Twitter" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Ruby Twitter">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <style>
+        body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16px;
+        background-color: #f7f9fa;
+        color: #0f1419;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        }
+
+        nav {
+        background: white;
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border: 1px solid #e1e8ed;
+        }
+
+        nav a {
+        text-decoration: none;
+        color: #1da1f2;
+        font-weight: bold;
+        margin: 0 10px;
+        }
+
+        .form-container {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid #e1e8ed;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], textarea {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0 20px 0;
+        border: 1px solid #cfd9de;
+        border-radius: 5px;
+        box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+        background-color: #1da1f2;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        }
+
+        input[type="submit"]:hover {
+        background-color: #1a91da;
+        }
+
+        .flash {
+        padding: 12px;
+        border-radius: 10px;
+        margin-top: 15px;
+        text-align: center;
+        }
+    </style>
+  </head>
+
+<body>
+    <div class="container">
+        <nav>
+            <% if logged_in? %>
+            <%= link_to "Головна", root_path %>
+            <%= link_to "Твітнути", new_tweet_path %>
+            <%= link_to "Користувачі", users_path %>
+            <%= link_to "Повідомлення", messages_path %>
+            <%= link_to "Вихід", logout_path %>
+            <% else %>
+            <%= link_to "Увійти", login_path %>
+            <%= link_to "Реєстрація", signup_path %>
+
+            <% end %>
+        </nav>
+
+        <% flash.each do |name, msg| %>
+            <div class="flash" style="<%= name == 'notice' ? 'background: #d4edda; color: #155724;' : 'background: #f8d7da; color: #721c24;' %>">
+            <%= msg %>
+            </div>
+        <% end %>
+
+        <%= yield %>
+    </div>
+</body>
+</html>

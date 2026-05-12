@@ -1,0 +1,30 @@
+<div style="max-width: 600px; margin: 0 auto;">
+    <div style="display: flex; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">
+        <%= link_to "←", messages_path, style: "text-decoration: none; font-size: 1.5em; margin-right: 15px;" %>
+        <h3>Чат з <%= @recipient.name %></h3>
+    </div>
+
+    <div style="height: 400px; overflow-y: auto; border: 1px solid #eee; border-radius: 15px; padding: 15px; background: white; margin-bottom: 20px;">
+        <% @messages.each do |msg| %>
+        <div style="margin-bottom: 15px; text-align: <%= msg.sender_id == current_user.id ? 'right' : 'left' %>;">
+            <div style="display: inline-block; padding: 10px 15px; border-radius: 18px;
+                        background: <%= msg.sender_id == current_user.id ? '#1da1f2' : '#e1e8ed' %>;
+                        color: <%= msg.sender_id == current_user.id ? 'white' : 'black' %>;">
+            <%= msg.body %>
+            </div>
+            <div style="font-size: 0.7em; color: #657786; margin-top: 4px;">
+            <%= msg.created_at.strftime("%H:%M") %>
+            </div>
+        </div>
+        <% end %>
+    </div>
+
+<%= form_with(model: @message, url: messages_path, local: true) do |f| %>
+  <%= f.hidden_field :recipient_id, value: @recipient.id %>
+
+  <div style="display: flex; gap: 10px;">
+    <%= f.text_field :body, placeholder: "Напишіть повідомлення...", style: "flex-grow: 1; border-radius: 20px;" %>
+    <%= f.submit "Надіслати", style: "width: auto; background: #1da1f2; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+  </div>
+<% end %>
+</div>

@@ -1,0 +1,23 @@
+<h1>Користувачі</h1>
+
+<div style="display: grid; gap: 15px;">
+  <% @users.each do |user| %>
+    <div style="border: 1px solid #ddd; padding: 10px; display: flex; justify-content: space-between; align-items: center; border-radius: 15px;">
+      <div>
+        <strong><%= link_to user.name, user_path(user) %></strong>
+        <br>
+        <small><%= user.followers.count %> підписників</small>
+      </div>
+
+      <div>
+        <% if current_user.following?(user) %>
+          <%= button_to "Відписатися", relationship_path(current_user.active_relationships.find_by(followed_id: user.id)),
+                        method: :delete, style: "background: #ff4444; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+        <% else %>
+          <%= button_to "Підписатися", relationships_path(followed_id: user.id),
+                        method: :post, style: "background: #1da1f2; color: white; border: none; padding: 8px 16px; border-radius: 20px; cursor: pointer;" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,19 @@
+<h1>Ваша стрічка</h1>
+
+<% if @tweets.any? %>
+  <% @tweets.each do |tweet| %>
+    <div style="border-bottom: 1px solid #ccc; padding: 10px;">
+      <strong><%= link_to tweet.user.name, user_path(tweet.user) %></strong>
+      <small><%= tweet.created_at.strftime("%b %d, %H:%M") %></small>
+      <%= link_to tweet_path(tweet), style: "text-decoration: none; color: black; display: block;" do %>
+        <p><%= tweet.content %></p>
+      <% end %>
+      <% if tweet.replies.any? %>
+        <small style="color: gray;"><%= tweet.replies.count %> відповідей</small>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <p>Ваша стрічка порожня. Підпишіться на когось, щоб бачити новини!</p>
+  <%= link_to "Знайти цікавих людей", users_path %>
+<% end %>
